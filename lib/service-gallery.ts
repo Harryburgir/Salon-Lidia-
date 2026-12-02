@@ -14,7 +14,7 @@ export async function readServiceGallery(): Promise<ServiceGallery> {
   if (!process.env.BLOB_READ_WRITE_TOKEN) return {};
 
   try {
-    const storedManifest = await get(galleryManifestPath, { access: "private", useCache: false });
+    const storedManifest = await get(galleryManifestPath, { access: "public", useCache: false });
     if (!storedManifest) return {};
 
     const data: unknown = await new Response(storedManifest.stream).json();
@@ -28,7 +28,7 @@ export async function readServiceGallery(): Promise<ServiceGallery> {
 
 export async function writeServiceGallery(gallery: ServiceGallery) {
   await put(galleryManifestPath, JSON.stringify(gallery), {
-    access: "private",
+    access: "public",
     addRandomSuffix: false,
     allowOverwrite: true,
     contentType: "application/json",

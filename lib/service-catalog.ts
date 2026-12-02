@@ -15,7 +15,7 @@ function createCatalog(categories: SalonServiceCategory[]): ServiceCatalog {
 }
 
 async function readStoredJson(pathname: string): Promise<unknown> {
-  const stored = await get(pathname, { access: "private", useCache: false });
+  const stored = await get(pathname, { access: "public", useCache: false });
   if (!stored) return null;
   return new Response(stored.stream).json();
 }
@@ -48,7 +48,7 @@ export async function readServiceCatalog(): Promise<ServiceCatalog> {
 
 export async function writeServiceCatalog(catalog: ServiceCatalog) {
   await put(catalogPath, JSON.stringify(catalog), {
-    access: "private",
+    access: "public",
     addRandomSuffix: false,
     allowOverwrite: true,
     contentType: "application/json",
