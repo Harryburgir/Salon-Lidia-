@@ -46,7 +46,7 @@ export async function POST(request: NextRequest) {
     const gallery = await readServiceGallery();
     const extension = imageTypes[file.type];
     const blob = await put(`salon-gallery/photos/${crypto.randomUUID()}.${extension}`, file, {
-      access: "private",
+      access: "public",
       addRandomSuffix: false,
       contentType: file.type,
       cacheControlMaxAge: 60 * 60 * 24 * 30,

@@ -13,7 +13,7 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const result = await get(pathname, { access: "private" });
+    const result = await get(pathname, { access: "public" });
     if (!result) return new NextResponse("Not found", { status: 404 });
     const contentType = result.blob.contentType;
     if (!contentType || !allowedImageTypes.has(contentType)) {
