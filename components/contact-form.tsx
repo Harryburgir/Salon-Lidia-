@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Reveal } from "@/components/scroll-reveal";
 import { Spinner } from "@/components/ui/spinner";
 import { Mail, MapPin, Phone, Sparkles } from "lucide-react";
 import { salonPhoneDisplay, salonPhoneHref } from "@/lib/salon-locations";
@@ -29,7 +30,7 @@ export function ContactForm({ address }: { address: string }) {
   return (
     <section id="kontakt" className="scroll-mt-24 bg-secondary px-6 py-24 sm:px-10 lg:py-32">
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
-        <div className="pt-2">
+        <Reveal className="pt-2">
           <p className="mb-4 text-xs uppercase tracking-[0.28em] text-primary">Kontakt i rezerwacje</p>
           <h2 className="font-serif text-4xl font-light leading-tight text-foreground sm:text-5xl">Zarezerwuj<br /><span className="italic">chwilę dla siebie</span></h2>
           <p className="mt-6 max-w-md text-base leading-7 text-muted-foreground">
@@ -41,9 +42,9 @@ export function ContactForm({ address }: { address: string }) {
             <a href={salonPhoneHref} aria-label={`Zadzwoń pod numer +48 ${salonPhoneDisplay}`} className="flex items-center gap-3 transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"><Phone className="text-primary" size={18} aria-hidden="true" /> {salonPhoneDisplay}</a>
             <p className="flex items-center gap-3"><Sparkles className="text-primary" size={18} aria-hidden="true" /> Indywidualne podejście</p>
           </div>
-        </div>
+        </Reveal>
 
-        <div className="bg-background p-6 sm:p-10">
+        <Reveal className="bg-background p-6 sm:p-10">
           {status === "success" ? (
             <div role="status" className="flex min-h-80 flex-col items-center justify-center text-center">
               <Sparkles className="mb-5 text-primary" size={30} aria-hidden="true" />
@@ -77,7 +78,7 @@ export function ContactForm({ address }: { address: string }) {
               </button>
             </form>
           )}
-        </div>
+        </Reveal>
       </div>
     </section>
   );
